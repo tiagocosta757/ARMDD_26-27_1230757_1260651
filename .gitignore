@@ -1,1 +1,13 @@
 .DS_Store
+*.vpp.bak_*
+/docs/exemplos
+
+# Visual Studio / SSIS
+.vs/
+bin/
+obj/
+*.dtproj.user
+*.suo
+
+# Parâmetros locais de cada elemento (partir de Project.params.template)
+Project.params
