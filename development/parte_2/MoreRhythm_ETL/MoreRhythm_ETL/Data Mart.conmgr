@@ -1,0 +1,16 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Data Mart"
+  DTS:DTSID="{50823A1C-9A8E-4DDD-9359-BF59D2535E29}"
+  DTS:CreationName="OLEDB">
+  <DTS:PropertyExpression
+    DTS:Name="InitialCatalog">@[$Project::DataMartDBName]</DTS:PropertyExpression>
+  <DTS:PropertyExpression
+    DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=(local);Initial Catalog=MoreRhythm_DM;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-main-{50823A1C-9A8E-4DDD-9359-BF59D2535E29}(local).master;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

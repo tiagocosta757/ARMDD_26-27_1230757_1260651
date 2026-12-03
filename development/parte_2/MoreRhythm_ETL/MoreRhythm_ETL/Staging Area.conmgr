@@ -1,0 +1,16 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Staging Area"
+  DTS:DTSID="{38EA2ABD-3EB9-411C-A647-8744EB04680D}"
+  DTS:CreationName="OLEDB">
+  <DTS:PropertyExpression
+    DTS:Name="InitialCatalog">@[$Project::StagingAreaDBName]</DTS:PropertyExpression>
+  <DTS:PropertyExpression
+    DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=(local);Initial Catalog=MoreRhythm_SA;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-main-{38EA2ABD-3EB9-411C-A647-8744EB04680D}(local).master;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
