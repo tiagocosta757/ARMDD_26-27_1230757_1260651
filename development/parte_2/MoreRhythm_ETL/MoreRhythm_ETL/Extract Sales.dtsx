@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/3/2026 6:44:18 PM"
@@ -11,9 +11,3136 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionGUID="{FD6A56A2-F883-41A3-B7C4-AC4F86E27B90}">
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{25AA8E47-70BF-455C-BC1C-4A2F8A52195B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{102EDD1D-7BDD-401D-BE41-6DAFFF7CB494}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CustomersWatermark">
+      <DTS:VariableValue
+        DTS:DataType="8">1900-01-01 00:00:00.0000000</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{39C53F02-696C-4E5B-B9FC-31A5D3F3B77C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="InvoicesWatermark">
+      <DTS:VariableValue
+        DTS:DataType="8">1900-01-01 00:00:00.0000000</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{952A1523-CC51-47E0-AEDA-EE8636D7307B}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;SELECT i.invoice_stamp_id FROM dbo.invoices AS i CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.create_date), CAST(i.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.last_update_date), CAST(i.last_update_time AS DATETIME2(7))))) AS x(v)) AS t WHERE COALESCE(t.ts, '19000101') &gt;= '&quot; + @[User::InvoicesWatermark] + &quot;' OR EXISTS (SELECT 1 FROM dbo.invoices_lines AS l CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.create_date), CAST(l.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.last_update_date), CAST(l.last_update_time AS DATETIME2(7))))) AS x(v)) AS tl WHERE l.invoice_stamp_id = i.invoice_stamp_id AND COALESCE(tl.ts, '19000101') &gt;= '&quot; + @[User::InvoicesWatermark] + &quot;')&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SqlChangedInvoices">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT i.invoice_stamp_id FROM dbo.invoices AS i CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.create_date), CAST(i.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.last_update_date), CAST(i.last_update_time AS DATETIME2(7))))) AS x(v)) AS t WHERE COALESCE(t.ts, '19000101') &gt;= '1900-01-01 00:00:00.0000000' OR EXISTS (SELECT 1 FROM dbo.invoices_lines AS l CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.create_date), CAST(l.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.last_update_date), CAST(l.last_update_time AS DATETIME2(7))))) AS x(v)) AS tl WHERE l.invoice_stamp_id = i.invoice_stamp_id AND COALESCE(tl.ts, '19000101') &gt;= '1900-01-01 00:00:00.0000000')</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{71EB4E43-AD2B-49D6-BA32-3B8A49BF3FBD}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;SELECT c.number, c.name, c.taxpayer_number, c.phone, c.mobile, c.contact, c.email, c.address, c.clity, c.zip_code, c.zone, c.type, c.seller, c.days_pay_invoices, c.BBAN, c.segment, c.create_date, c.create_time, c.last_update_date, c.last_update_time FROM dbo.customers AS c CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', c.create_date), CAST(c.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', c.last_update_date), CAST(c.last_update_time AS DATETIME2(7))))) AS x(v)) AS t WHERE COALESCE(t.ts, '19000101') &gt;= '&quot; + @[User::CustomersWatermark] + &quot;'&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SqlCustomers">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT c.number, c.name, c.taxpayer_number, c.phone, c.mobile, c.contact, c.email, c.address, c.clity, c.zip_code, c.zone, c.type, c.seller, c.days_pay_invoices, c.BBAN, c.segment, c.create_date, c.create_time, c.last_update_date, c.last_update_time FROM dbo.customers AS c CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', c.create_date), CAST(c.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', c.last_update_date), CAST(c.last_update_time AS DATETIME2(7))))) AS x(v)) AS t WHERE COALESCE(t.ts, '19000101') &gt;= '1900-01-01 00:00:00.0000000'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1C27B249-6F69-44C8-B920-B57F4E39BF76}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;SELECT invoice_line_stamp_id, invoice_stamp_id, product, quantity, unit_price, line_total, line_vat, create_date, create_time, last_update_date, last_update_time FROM dbo.invoices_lines WHERE invoice_stamp_id IN (&quot; + @[User::SqlChangedInvoices] + &quot;)&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SqlInvoiceLines">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT invoice_line_stamp_id, invoice_stamp_id, product, quantity, unit_price, line_total, line_vat, create_date, create_time, last_update_date, last_update_time FROM dbo.invoices_lines WHERE invoice_stamp_id IN (SELECT i.invoice_stamp_id FROM dbo.invoices AS i CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.create_date), CAST(i.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.last_update_date), CAST(i.last_update_time AS DATETIME2(7))))) AS x(v)) AS t WHERE COALESCE(t.ts, '19000101') &gt;= '1900-01-01 00:00:00.0000000' OR EXISTS (SELECT 1 FROM dbo.invoices_lines AS l CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.create_date), CAST(l.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.last_update_date), CAST(l.last_update_time AS DATETIME2(7))))) AS x(v)) AS tl WHERE l.invoice_stamp_id = i.invoice_stamp_id AND COALESCE(tl.ts, '19000101') &gt;= '1900-01-01 00:00:00.0000000'))</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{69FA041D-B370-41D5-A5EA-79EF03E60B74}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;SELECT invoice_stamp_id, invoice_date, customer, employee, payment_date, currency, products_total, shipping_cost, total_for_vat, vat_value, final_total, create_date, create_time, last_update_date, last_update_time FROM dbo.invoices WHERE invoice_stamp_id IN (&quot; + @[User::SqlChangedInvoices] + &quot;)&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SqlInvoices">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT invoice_stamp_id, invoice_date, customer, employee, payment_date, currency, products_total, shipping_cost, total_for_vat, vat_value, final_total, create_date, create_time, last_update_date, last_update_time FROM dbo.invoices WHERE invoice_stamp_id IN (SELECT i.invoice_stamp_id FROM dbo.invoices AS i CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.create_date), CAST(i.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.last_update_date), CAST(i.last_update_time AS DATETIME2(7))))) AS x(v)) AS t WHERE COALESCE(t.ts, '19000101') &gt;= '1900-01-01 00:00:00.0000000' OR EXISTS (SELECT 1 FROM dbo.invoices_lines AS l CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.create_date), CAST(l.create_time AS DATETIME2(7)))), (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.last_update_date), CAST(l.last_update_time AS DATETIME2(7))))) AS x(v)) AS tl WHERE l.invoice_stamp_id = i.invoice_stamp_id AND COALESCE(tl.ts, '19000101') &gt;= '1900-01-01 00:00:00.0000000'))</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Extract Customers"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{037ad669-429d-46c6-81c0-6b836987342f}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Customers"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extract Customers\Add extracted_at"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add extracted_at"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Extract Customers\Add extracted_at.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Extract Customers\Add extracted_at.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                      name="extracted_at"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP)@[System::StartTime]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP)@[System::StartTime]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Extract Customers\Add extracted_at.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Customers\customers"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="customers"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::SqlCustomers</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Customers\customers.Connections[OleDbConnection]"
+                  connectionManagerID="{3DD02727-2E56-4465-B324-47F50B92FE8E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Source]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[create_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[create_date]"
+                      name="create_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      name="last_update_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[number]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[number]"
+                      name="number"
+                      precision="10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      length="55"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[name]"
+                      name="name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[taxpayer_number]"
+                      length="20"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[taxpayer_number]"
+                      name="taxpayer_number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[phone]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[phone]"
+                      length="60"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[phone]"
+                      name="phone"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[mobile]"
+                      length="45"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[mobile]"
+                      name="mobile"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[contact]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[contact]"
+                      length="30"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[contact]"
+                      name="contact"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[email]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                      length="45"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[email]"
+                      name="email"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                      length="55"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[address]"
+                      name="address"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[clity]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[clity]"
+                      length="43"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[clity]"
+                      name="clity"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[zip_code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[zip_code]"
+                      length="45"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[zip_code]"
+                      name="zip_code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[zone]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[zone]"
+                      name="zone"
+                      precision="5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[type]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[type]"
+                      length="20"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[type]"
+                      name="type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[seller]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[seller]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[seller]"
+                      name="seller"
+                      precision="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[days_pay_invoices]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[days_pay_invoices]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[days_pay_invoices]"
+                      name="days_pay_invoices"
+                      precision="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[BBAN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[BBAN]"
+                      length="28"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[BBAN]"
+                      name="BBAN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[segment]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[segment]"
+                      length="25"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[segment]"
+                      name="segment"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="taxpayer_number" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[phone]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="phone" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="mobile" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[contact]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="contact" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="email" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="address" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[clity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      name="clity" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[zip_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="zip_code" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                      dataType="numeric"
+                      name="zone"
+                      precision="5" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="type" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[seller]"
+                      dataType="numeric"
+                      name="seller"
+                      precision="4" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[days_pay_invoices]"
+                      dataType="numeric"
+                      name="days_pay_invoices"
+                      precision="3" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[BBAN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="28"
+                      name="BBAN" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].ExternalColumns[segment]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="segment" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[number]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[number]"
+                      name="number"
+                      precision="10" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[name]"
+                      name="name" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[taxpayer_number]"
+                      name="taxpayer_number" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[phone]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[phone]"
+                      name="phone" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[mobile]"
+                      name="mobile" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[contact]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[contact]"
+                      name="contact" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[email]"
+                      name="email" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[address]"
+                      name="address" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[clity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[clity]"
+                      name="clity" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[zip_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[zip_code]"
+                      name="zip_code" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[zone]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[zone]"
+                      name="zone"
+                      precision="5" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[type]"
+                      name="type" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[seller]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[seller]"
+                      name="seller"
+                      precision="4" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[days_pay_invoices]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[days_pay_invoices]"
+                      name="days_pay_invoices"
+                      precision="3" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[BBAN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="28"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[BBAN]"
+                      name="BBAN" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[segment]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[segment]"
+                      name="segment" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      name="create_date" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      name="last_update_date" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Customers\stg_customers"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="stg_customers"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_customers]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Customers\stg_customers.Connections[OleDbConnection]"
+                  connectionManagerID="{38EA2ABD-3EB9-411C-A647-8744EB04680D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Staging Area]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[create_date]"
+                      cachedDataType="dbDate"
+                      cachedName="create_date"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[create_date]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[create_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="create_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[create_time]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                      cachedDataType="dbDate"
+                      cachedName="last_update_date"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="last_update_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[extracted_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="extracted_at"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                      lineageId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[number]"
+                      cachedDataType="numeric"
+                      cachedName="number"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[number]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[taxpayer_number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="taxpayer_number"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[taxpayer_number]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[phone]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="phone"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[phone]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[phone]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[mobile]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="mobile"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[mobile]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[mobile]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[contact]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="contact"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[contact]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[contact]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[email]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="email"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[email]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[address]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="address"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[address]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[clity]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="43"
+                      cachedName="clity"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[clity]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[clity]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[zip_code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="zip_code"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[zip_code]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[zone]"
+                      cachedDataType="numeric"
+                      cachedName="zone"
+                      cachedPrecision="5"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[zone]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="type"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[type]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[seller]"
+                      cachedDataType="numeric"
+                      cachedName="seller"
+                      cachedPrecision="4"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[seller]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[seller]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[days_pay_invoices]"
+                      cachedDataType="numeric"
+                      cachedName="days_pay_invoices"
+                      cachedPrecision="3"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[days_pay_invoices]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[days_pay_invoices]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[BBAN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="28"
+                      cachedName="BBAN"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[BBAN]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[BBAN]" />
+                    <inputColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].Columns[segment]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="segment"
+                      externalMetadataColumnId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[segment]"
+                      lineageId="Package\Extract Customers\customers.Outputs[OLE DB Source Output].Columns[segment]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                      dataType="dbTimeStamp"
+                      name="extracted_at" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="taxpayer_number" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[phone]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="phone" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[mobile]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="mobile" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[contact]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="contact" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="email" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="address" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[clity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      name="clity" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="zip_code" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                      dataType="numeric"
+                      name="zone"
+                      precision="5" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="type" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[seller]"
+                      dataType="numeric"
+                      name="seller"
+                      precision="4" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[days_pay_invoices]"
+                      dataType="numeric"
+                      name="days_pay_invoices"
+                      precision="3" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[BBAN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="28"
+                      name="BBAN" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input].ExternalColumns[segment]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="segment" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Customers\stg_customers.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Customers\stg_customers.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Customers\stg_customers.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Customers\stg_customers.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Customers\stg_customers.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extract Customers.Paths[Derived Column Output]"
+              endId="Package\Extract Customers\stg_customers.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Extract Customers\Add extracted_at.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Extract Customers.Paths[OLE DB Source Output]"
+              endId="Package\Extract Customers\Add extracted_at.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Extract Customers\customers.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extract Invoice Lines"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{f0fbf3f8-b2a2-4b58-b3a1-11c20a721712}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Invoice Lines"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extract Invoice Lines\Add extracted_at"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add extracted_at"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Extract Invoice Lines\Add extracted_at.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Extract Invoice Lines\Add extracted_at.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                      name="extracted_at"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP)@[System::StartTime]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP)@[System::StartTime]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Extract Invoice Lines\Add extracted_at.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Invoice Lines\invoices_lines"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="invoices_lines"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::SqlInvoiceLines</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Invoice Lines\invoices_lines.Connections[OleDbConnection]"
+                  connectionManagerID="{3DD02727-2E56-4465-B324-47F50B92FE8E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Source]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[invoice_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[invoice_stamp_id]"
+                      length="25"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[invoice_stamp_id]"
+                      name="invoice_stamp_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[create_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[create_date]"
+                      name="create_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      name="last_update_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[invoice_line_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[invoice_line_stamp_id]"
+                      length="25"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[invoice_line_stamp_id]"
+                      name="invoice_line_stamp_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[product]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                      length="18"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[product]"
+                      name="product"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[quantity]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[quantity]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[quantity]"
+                      name="quantity"
+                      precision="14"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[unit_price]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[unit_price]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[unit_price]"
+                      name="unit_price"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[line_total]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[line_total]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[line_total]"
+                      name="line_total"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[line_vat]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[line_vat]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[line_vat]"
+                      name="line_vat"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[invoice_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="invoice_stamp_id" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[invoice_line_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="invoice_line_stamp_id" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="product" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[quantity]"
+                      dataType="numeric"
+                      name="quantity"
+                      precision="14"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[unit_price]"
+                      dataType="numeric"
+                      name="unit_price"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[line_total]"
+                      dataType="numeric"
+                      name="line_total"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].ExternalColumns[line_vat]"
+                      dataType="numeric"
+                      name="line_vat"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[invoice_line_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[invoice_line_stamp_id]"
+                      name="invoice_line_stamp_id" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[invoice_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[invoice_stamp_id]"
+                      name="invoice_stamp_id" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[product]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[product]"
+                      name="product" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[quantity]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[quantity]"
+                      name="quantity"
+                      precision="14"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[unit_price]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[unit_price]"
+                      name="unit_price"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[line_total]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[line_total]"
+                      name="line_total"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[line_vat]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[line_vat]"
+                      name="line_vat"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      name="create_date" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      name="last_update_date" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Invoice Lines\stg_invoice_lines"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="stg_invoice_lines"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_invoice_lines]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Invoice Lines\stg_invoice_lines.Connections[OleDbConnection]"
+                  connectionManagerID="{38EA2ABD-3EB9-411C-A647-8744EB04680D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Staging Area]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[invoice_stamp_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="invoice_stamp_id"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[invoice_stamp_id]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[invoice_stamp_id]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[create_date]"
+                      cachedDataType="dbDate"
+                      cachedName="create_date"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[create_date]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[create_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="create_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[create_time]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                      cachedDataType="dbDate"
+                      cachedName="last_update_date"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="last_update_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[extracted_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="extracted_at"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                      lineageId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[invoice_line_stamp_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="invoice_line_stamp_id"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[invoice_line_stamp_id]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[invoice_line_stamp_id]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[product]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="product"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[product]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[product]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[quantity]"
+                      cachedDataType="numeric"
+                      cachedName="quantity"
+                      cachedPrecision="14"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[quantity]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[quantity]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[unit_price]"
+                      cachedDataType="numeric"
+                      cachedName="unit_price"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[unit_price]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[unit_price]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[line_total]"
+                      cachedDataType="numeric"
+                      cachedName="line_total"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[line_total]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[line_total]" />
+                    <inputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].Columns[line_vat]"
+                      cachedDataType="numeric"
+                      cachedName="line_vat"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[line_vat]"
+                      lineageId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output].Columns[line_vat]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[invoice_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="invoice_stamp_id" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                      dataType="dbTimeStamp"
+                      name="extracted_at" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[invoice_line_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="invoice_line_stamp_id" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[product]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="product" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[quantity]"
+                      dataType="numeric"
+                      name="quantity"
+                      precision="14"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[unit_price]"
+                      dataType="numeric"
+                      name="unit_price"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[line_total]"
+                      dataType="numeric"
+                      name="line_total"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input].ExternalColumns[line_vat]"
+                      dataType="numeric"
+                      name="line_vat"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Invoice Lines\stg_invoice_lines.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoice Lines\stg_invoice_lines.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Invoice Lines\stg_invoice_lines.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoice Lines\stg_invoice_lines.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extract Invoice Lines.Paths[Derived Column Output]"
+              endId="Package\Extract Invoice Lines\stg_invoice_lines.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Extract Invoice Lines\Add extracted_at.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Extract Invoice Lines.Paths[OLE DB Source Output]"
+              endId="Package\Extract Invoice Lines\Add extracted_at.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Extract Invoice Lines\invoices_lines.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extract Invoices"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{14325075-1636-4164-85E7-9E4A3BF7918E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Invoices"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extract Invoices\Add extracted_at"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add extracted_at"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Extract Invoices\Add extracted_at.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Extract Invoices\Add extracted_at.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                      name="extracted_at"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP)@[System::StartTime]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP)@[System::StartTime]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Extract Invoices\Add extracted_at.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Invoices\invoices"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="invoices"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::SqlInvoices</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Invoices\invoices.Connections[OleDbConnection]"
+                  connectionManagerID="{3DD02727-2E56-4465-B324-47F50B92FE8E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Source]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[invoice_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[invoice_stamp_id]"
+                      length="25"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[invoice_stamp_id]"
+                      name="invoice_stamp_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[invoice_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[invoice_date]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[invoice_date]"
+                      name="invoice_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[customer]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[customer]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[customer]"
+                      name="customer"
+                      precision="10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[employee]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[employee]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[employee]"
+                      name="employee"
+                      precision="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[payment_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[payment_date]"
+                      name="payment_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[currency]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[currency]"
+                      length="11"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[currency]"
+                      name="currency"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[products_total]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[products_total]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[products_total]"
+                      name="products_total"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[shipping_cost]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[shipping_cost]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[shipping_cost]"
+                      name="shipping_cost"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[total_for_vat]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[total_for_vat]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[total_for_vat]"
+                      name="total_for_vat"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[vat_value]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[vat_value]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[vat_value]"
+                      name="vat_value"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[final_total]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[final_total]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[final_total]"
+                      name="final_total"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[create_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[create_date]"
+                      name="create_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      name="last_update_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[invoice_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="invoice_stamp_id" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[invoice_date]"
+                      dataType="dbDate"
+                      name="invoice_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[customer]"
+                      dataType="numeric"
+                      name="customer"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[employee]"
+                      dataType="numeric"
+                      name="employee"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                      dataType="dbDate"
+                      name="payment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[currency]"
+                      codePage="1252"
+                      dataType="str"
+                      length="11"
+                      name="currency" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[products_total]"
+                      dataType="numeric"
+                      name="products_total"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[shipping_cost]"
+                      dataType="numeric"
+                      name="shipping_cost"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[total_for_vat]"
+                      dataType="numeric"
+                      name="total_for_vat"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[vat_value]"
+                      dataType="numeric"
+                      name="vat_value"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[final_total]"
+                      dataType="numeric"
+                      name="final_total"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[invoice_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[invoice_stamp_id]"
+                      name="invoice_stamp_id" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[invoice_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[invoice_date]"
+                      name="invoice_date" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[customer]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[customer]"
+                      name="customer"
+                      precision="10" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[employee]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[employee]"
+                      name="employee"
+                      precision="6" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                      name="payment_date" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[currency]"
+                      codePage="1252"
+                      dataType="str"
+                      length="11"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[currency]"
+                      name="currency" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[products_total]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[products_total]"
+                      name="products_total"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[shipping_cost]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[shipping_cost]"
+                      name="shipping_cost"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[total_for_vat]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[total_for_vat]"
+                      name="total_for_vat"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[vat_value]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[vat_value]"
+                      name="vat_value"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[final_total]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[final_total]"
+                      name="final_total"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      name="create_date" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      name="last_update_date" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Invoices\stg_invoices"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="stg_invoices"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_invoices]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Invoices\stg_invoices.Connections[OleDbConnection]"
+                  connectionManagerID="{38EA2ABD-3EB9-411C-A647-8744EB04680D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Staging Area]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[invoice_stamp_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="invoice_stamp_id"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[invoice_stamp_id]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[invoice_stamp_id]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[invoice_date]"
+                      cachedDataType="dbDate"
+                      cachedName="invoice_date"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[invoice_date]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[invoice_date]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[customer]"
+                      cachedDataType="numeric"
+                      cachedName="customer"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[customer]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[customer]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[employee]"
+                      cachedDataType="numeric"
+                      cachedName="employee"
+                      cachedPrecision="6"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[employee]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[employee]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[payment_date]"
+                      cachedDataType="dbDate"
+                      cachedName="payment_date"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[payment_date]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[currency]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="11"
+                      cachedName="currency"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[currency]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[currency]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[products_total]"
+                      cachedDataType="numeric"
+                      cachedName="products_total"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[products_total]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[products_total]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[shipping_cost]"
+                      cachedDataType="numeric"
+                      cachedName="shipping_cost"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[shipping_cost]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[shipping_cost]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[total_for_vat]"
+                      cachedDataType="numeric"
+                      cachedName="total_for_vat"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[total_for_vat]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[total_for_vat]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[vat_value]"
+                      cachedDataType="numeric"
+                      cachedName="vat_value"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[vat_value]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[vat_value]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[final_total]"
+                      cachedDataType="numeric"
+                      cachedName="final_total"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[final_total]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[final_total]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[create_date]"
+                      cachedDataType="dbDate"
+                      cachedName="create_date"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[create_date]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[create_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="create_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[create_time]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                      cachedDataType="dbDate"
+                      cachedName="last_update_date"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="last_update_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                    <inputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].Columns[extracted_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="extracted_at"
+                      externalMetadataColumnId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                      lineageId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[invoice_stamp_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="invoice_stamp_id" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[invoice_date]"
+                      dataType="dbDate"
+                      name="invoice_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[customer]"
+                      dataType="numeric"
+                      name="customer"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[employee]"
+                      dataType="numeric"
+                      name="employee"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                      dataType="dbDate"
+                      name="payment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[currency]"
+                      codePage="1252"
+                      dataType="str"
+                      length="11"
+                      name="currency" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[products_total]"
+                      dataType="numeric"
+                      name="products_total"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[shipping_cost]"
+                      dataType="numeric"
+                      name="shipping_cost"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[total_for_vat]"
+                      dataType="numeric"
+                      name="total_for_vat"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[vat_value]"
+                      dataType="numeric"
+                      name="vat_value"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[final_total]"
+                      dataType="numeric"
+                      name="final_total"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                      dataType="dbTimeStamp"
+                      name="extracted_at" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Invoices\stg_invoices.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoices\stg_invoices.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Invoices\stg_invoices.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Invoices\stg_invoices.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extract Invoices.Paths[Derived Column Output]"
+              endId="Package\Extract Invoices\stg_invoices.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Extract Invoices\Add extracted_at.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Extract Invoices.Paths[OLE DB Source Output]"
+              endId="Package\Extract Invoices\Add extracted_at.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Extract Invoices\invoices.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get Watermarks"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3A709BDE-E7CC-4D2A-84B9-6F183DDD7373}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Watermarks"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{38EA2ABD-3EB9-411C-A647-8744EB04680D}"
+          SQLTask:SqlStatementSource="SELECT&#xA;    CONVERT(VARCHAR(27), MAX(CASE WHEN source_table = 'invoices'  THEN last_source_timestamp END), 121) AS InvoicesWatermark,&#xA;    CONVERT(VARCHAR(27), MAX(CASE WHEN source_table = 'customers' THEN last_source_timestamp END), 121) AS CustomersWatermark&#xA;FROM dbo.etl_extraction_control;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::InvoicesWatermark" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="1"
+            SQLTask:DtsVariableName="User::CustomersWatermark" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Sales Staging Tables"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{13DB075A-27CC-4484-9714-0238404B5904}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Sales Staging Tables"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{38EA2ABD-3EB9-411C-A647-8744EB04680D}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.stg_invoices;&#xA;TRUNCATE TABLE dbo.stg_invoice_lines;&#xA;TRUNCATE TABLE dbo.stg_customers;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Watermarks"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{EEE00526-786B-419B-AF25-519983EA860D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Watermarks"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{38EA2ABD-3EB9-411C-A647-8744EB04680D}"
+          SQLTask:SqlStatementSource="WITH ts AS&#xA;(&#xA;    SELECT 'invoices' AS source_table, t.ts&#xA;    FROM dbo.stg_invoices AS i&#xA;    CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES&#xA;        (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.create_date), CAST(i.create_time AS DATETIME2(7)))),&#xA;        (DATEADD(DAY, DATEDIFF(DAY, '19000101', i.last_update_date), CAST(i.last_update_time AS DATETIME2(7))))) AS x(v)) AS t&#xA;    UNION ALL&#xA;    SELECT 'invoices', t.ts&#xA;    FROM dbo.stg_invoice_lines AS l&#xA;    CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES&#xA;        (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.create_date), CAST(l.create_time AS DATETIME2(7)))),&#xA;        (DATEADD(DAY, DATEDIFF(DAY, '19000101', l.last_update_date), CAST(l.last_update_time AS DATETIME2(7))))) AS x(v)) AS t&#xA;    UNION ALL&#xA;    SELECT 'customers', t.ts&#xA;    FROM dbo.stg_customers AS cu&#xA;    CROSS APPLY (SELECT MAX(v) AS ts FROM (VALUES&#xA;        (DATEADD(DAY, DATEDIFF(DAY, '19000101', cu.create_date), CAST(cu.create_time AS DATETIME2(7)))),&#xA;        (DATEADD(DAY, DATEDIFF(DAY, '19000101', cu.last_update_date), CAST(cu.last_update_time AS DATETIME2(7))))) AS x(v)) AS t&#xA;),&#xA;mx AS&#xA;(&#xA;    SELECT source_table, MAX(ts) AS max_ts FROM ts GROUP BY source_table&#xA;)&#xA;UPDATE c&#xA;SET c.last_source_timestamp = CASE WHEN mx.max_ts &gt; c.last_source_timestamp&#xA;                                   THEN mx.max_ts ELSE c.last_source_timestamp END,&#xA;    c.last_run_at = GETDATE()&#xA;FROM dbo.etl_extraction_control AS c&#xA;LEFT JOIN mx ON mx.source_table = CASE c.source_table WHEN 'invoices_lines' THEN 'invoices' ELSE c.source_table END&#xA;WHERE c.source_table IN ('invoices', 'invoices_lines', 'customers');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1E98794B-9805-4F02-91BA-F55B303110AF}"
+      DTS:From="Package\Truncate Sales Staging Tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Get Watermarks" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{813C5798-7DAB-4947-954C-8B6704B16B9E}"
+      DTS:From="Package\Get Watermarks"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Extract Invoices" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{872FA8DE-44C8-432C-9C86-43C26A653682}"
+      DTS:From="Package\Extract Invoices"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Extract Invoice Lines" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{4F0287DA-C8A4-4FCD-8B00-6FF22371C9E1}"
+      DTS:From="Package\Extract Invoice Lines"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Extract Customers" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{03492D8D-CD52-491A-A049-54BEEB997E94}"
+      DTS:From="Package\Extract Customers"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Update Watermarks" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\Extract Invoices"
+          TopLeft="555.714286897256,298.999999737915" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\Get Watermarks"
+          TopLeft="384.285715103758,220.999999806285" />
+        <NodeLayout
+          Size="220,41.6"
+          Id="Package\Truncate Sales Staging Tables"
+          TopLeft="135.00000028738,143.764705756338" />
+        <NodeLayout
+          Size="176,41.6"
+          Id="Package\Extract Invoice Lines"
+          TopLeft="747.857144449134,300.52941150128" />
+        <NodeLayout
+          Size="164,41.6"
+          Id="Package\Extract Customers"
+          TopLeft="965.714287770038,301.952941000854" />
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\Update Watermarks"
+          TopLeft="1148.65714517291,381.588234959641" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="245.00000028738,185.364705756338">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="216.485714816378,35.6352940499467"
+              Start="0,0"
+              End="216.485714816378,28.1352940499467">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.8176470249734" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.8176470249734"
+                    Point2="0,17.8176470249734"
+                    Point3="4,17.8176470249734" />
+                  <mssgle:LineSegment
+                    End="212.485714816378,17.8176470249734" />
+                  <mssgle:CubicBezierSegment
+                    Point1="212.485714816378,17.8176470249734"
+                    Point2="216.485714816378,17.8176470249734"
+                    Point3="216.485714816378,21.8176470249734" />
+                  <mssgle:LineSegment
+                    End="216.485714816378,28.1352940499467" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="461.485715103758,262.599999806285">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="171.028571793498,36.3999999316298"
+              Start="0,0"
+              End="171.028571793498,28.8999999316298">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.1999999658149" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.1999999658149"
+                    Point2="0,18.1999999658149"
+                    Point3="4,18.1999999658149" />
+                  <mssgle:LineSegment
+                    End="167.028571793498,18.1999999658149" />
+                  <mssgle:CubicBezierSegment
+                    Point1="167.028571793498,18.1999999658149"
+                    Point2="171.028571793498,18.1999999658149"
+                    Point3="171.028571793498,22.1999999658149" />
+                  <mssgle:LineSegment
+                    End="171.028571793498,28.8999999316298" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="709.314286897256,320.564705619597">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="38.5428575518786,0"
+              Start="0,0"
+              End="31.0428575518786,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="31.0428575518786,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="923.857144449134,322.041176251067">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="41.8571433209036,0"
+              Start="0,0"
+              End="34.3571433209036,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="34.3571433209036,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="1047.71428777004,343.552941000854">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="186.942857402867,38.0352939587872"
+              Start="0,0"
+              End="186.942857402867,30.5352939587872">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.0176469793936" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.0176469793936"
+                    Point2="0,19.0176469793936"
+                    Point3="4,19.0176469793936" />
+                  <mssgle:LineSegment
+                    End="182.942857402867,19.0176469793936" />
+                  <mssgle:CubicBezierSegment
+                    Point1="182.942857402867,19.0176469793936"
+                    Point2="186.942857402867,19.0176469793936"
+                    Point3="186.942857402867,23.0176469793936" />
+                  <mssgle:LineSegment
+                    End="186.942857402867,30.5352939587872" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extract Invoices">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="116,41.6"
+          Id="Package\Extract Invoices\invoices"
+          TopLeft="71.428571580624,84.8823528667737" />
+        <NodeLayout
+          Size="159.2,41.6"
+          Id="Package\Extract Invoices\Add extracted_at"
+          TopLeft="45.7142858115993,192.705882184027" />
+        <NodeLayout
+          Size="136,41.6"
+          Id="Package\Extract Invoices\stg_invoices"
+          TopLeft="61.4285715593366,295.941176211184" />
+        <EdgeLayout
+          Id="Package\Extract Invoices.Paths[OLE DB Source Output]"
+          TopLeft="127.371428696112,126.482352866774">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,66.2235293172529"
+              Start="0,0"
+              End="0,58.7235293172529">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,58.7235293172529" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract Invoices.Paths[Derived Column Output]"
+          TopLeft="127.371428685468,234.305882184027">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,61.6352940271577"
+              Start="0,0"
+              End="0,54.1352940271577">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.1352940271577" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Invoices\invoices">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Invoices\stg_invoices">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract Invoice Lines">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="142.4,41.6"
+          Id="Package\Extract Invoice Lines\invoices_lines"
+          TopLeft="71.428571580624,84.8823528667737" />
+        <NodeLayout
+          Size="159.2,41.6"
+          Id="Package\Extract Invoice Lines\Add extracted_at"
+          TopLeft="58.7142856178842,192.705882184027" />
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\Extract Invoice Lines\stg_invoice_lines"
+          TopLeft="64.428571514633,296.941176196283" />
+        <EdgeLayout
+          Id="Package\Extract Invoice Lines.Paths[Derived Column Output]"
+          TopLeft="140.771428566259,234.305882184027">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,62.6352940122557"
+              Start="0,0"
+              End="0,55.1352940122557">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,55.1352940122557" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract Invoice Lines.Paths[OLE DB Source Output]"
+          TopLeft="140.471428599254,126.482352866774">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,66.2235293172533"
+              Start="0,0"
+              End="0,58.7235293172533">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,58.7235293172533" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Invoice Lines\invoices_lines">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Invoice Lines\stg_invoice_lines">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract Customers">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="126.4,41.6"
+          Id="Package\Extract Customers\customers"
+          TopLeft="71.428571580624,84.8823528667737" />
+        <NodeLayout
+          Size="159.2,41.6"
+          Id="Package\Extract Customers\Add extracted_at"
+          TopLeft="56.7142856476865,194.705882154225" />
+        <NodeLayout
+          Size="146.4,41.6"
+          Id="Package\Extract Customers\stg_customers"
+          TopLeft="60.4285715742377,294.941176226085" />
+        <EdgeLayout
+          Id="Package\Extract Customers.Paths[Derived Column Output]"
+          TopLeft="134.971428610962,236.305882154225">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.6352940718605"
+              Start="0,0"
+              End="0,51.1352940718605">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.1352940718605" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract Customers.Paths[OLE DB Source Output]"
+          TopLeft="135.471428614155,126.482352866774">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,68.223529287451"
+              Start="0,0"
+              End="0,60.723529287451">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.723529287451" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Customers\customers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Customers\stg_customers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
