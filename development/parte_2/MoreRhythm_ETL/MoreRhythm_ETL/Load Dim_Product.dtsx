@@ -8,11 +8,11 @@
   DTS:DTSID="{8B35E24A-A689-48E2-A9A5-0B1D44980765}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
-  DTS:LocaleID="2070"
+  DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{8BEC0DF8-E17D-427A-A44B-22D88C9A7AB7}">
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{6E36BB46-2F57-420D-94D5-48A69FCE5195}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -3521,13 +3521,17 @@ where [refTable].[product_reference] = ?</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="215,42"
-          Id="Package\Truncate stg_clean_products"
-          TopLeft="173,125" />
-        <NodeLayout
           Size="171,42"
           Id="Package\DFT Clean Products"
           TopLeft="243,221" />
+        <NodeLayout
+          Size="188,42"
+          Id="Package\DFT Load Dim_Product"
+          TopLeft="376,328" />
+        <NodeLayout
+          Size="215,42"
+          Id="Package\Truncate stg_clean_products"
+          TopLeft="173,125" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="280.5,167">
@@ -3562,10 +3566,6 @@ where [refTable].[product_reference] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="188,42"
-          Id="Package\DFT Load Dim_Product"
-          TopLeft="376,328" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="328.5,263">
@@ -3762,20 +3762,12 @@ where [refTable].[product_reference] = ?</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT Clean Products\Source stg_products">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\DFT Clean Products\Lookup err_products">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -3785,7 +3777,7 @@ where [refTable].[product_reference] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3793,7 +3785,15 @@ where [refTable].[product_reference] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT Clean Products\Error err_products">
+    design-time-name="Package\DFT Clean Products\Source stg_products">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Clean Products\Clean stg_clean_products">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3806,7 +3806,7 @@ where [refTable].[product_reference] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT Clean Products\Clean stg_clean_products">
+    design-time-name="Package\DFT Clean Products\Error err_products">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4067,20 +4067,12 @@ where [refTable].[product_reference] = ?</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT Load Dim_Product\Source stg_clean_products">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\DFT Load Dim_Product\Lookup Dim_Product">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -4090,7 +4082,7 @@ where [refTable].[product_reference] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4098,7 +4090,15 @@ where [refTable].[product_reference] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT Load Dim_Product\Insert New Dim_Product">
+    design-time-name="Package\DFT Load Dim_Product\Source stg_clean_products">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load Dim_Product\Insert SCD2 Dim_Product">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -4111,7 +4111,7 @@ where [refTable].[product_reference] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT Load Dim_Product\Insert SCD2 Dim_Product">
+    design-time-name="Package\DFT Load Dim_Product\Insert New Dim_Product">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
