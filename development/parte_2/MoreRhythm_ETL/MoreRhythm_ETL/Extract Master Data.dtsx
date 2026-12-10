@@ -11,10 +11,121 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="36"
-  DTS:VersionGUID="{1500DE38-F57C-492B-BD1B-FF2C7A94EBB2}">
+  DTS:VersionBuild="41"
+  DTS:VersionGUID="{C89CB00B-0800-46A3-A0E5-A15FE99BF41A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CSV Currencies]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{A850D5A4-83CA-45D0-893C-7FE902F43F27}"
+      DTS:ObjectName="CSV Currencies">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\Files\\currencies.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="2070"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\marti\Documents\GitHub\ARMDD_26-27_1230757_1260651\development\parte_2\Files\currencies.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="currency_code"
+              DTS:DTSID="{66AA675B-32BE-4BFA-8A35-DCCCC6784B0A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="currency_name"
+              DTS:DTSID="{1262D3A1-E8B2-497D-BA45-4C3EEA3BC04C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="currency_symbol"
+              DTS:DTSID="{D62245C0-9162-414F-A4DF-8495A4C3F303}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CSV Exchange Rates]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{DDBD5EA7-3F5A-4361-9DC8-F6B78C45C9EF}"
+      DTS:ObjectName="CSV Exchange Rates">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\Files\\exchange_rates.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\marti\Documents\GitHub\ARMDD_26-27_1230757_1260651\development\parte_2\Files\exchange_rates.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="133"
+              DTS:TextQualified="True"
+              DTS:ObjectName="rate_date"
+              DTS:DTSID="{4D8A2176-5CD6-4B8F-A4C5-E441F061D3BE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="source_currency_code"
+              DTS:DTSID="{E809CBDF-B794-4DDE-B6A3-CCCED0C67350}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="destination_currency_code"
+              DTS:DTSID="{9BC6E0BB-687C-40E9-9B19-B5D1F763A415}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="131"
+              DTS:DataPrecision="12"
+              DTS:DataScale="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="exchange_rate"
+              DTS:DTSID="{74124B50-54EC-420A-A152-538017474BA3}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
   <DTS:PackageParameters>
     <DTS:PackageParameter
       DTS:CreationName=""
@@ -65,6 +176,452 @@
     </DTS:Variable>
   </DTS:Variables>
   <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Extract currencies"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{8C7B7143-D516-4662-9269-F7529B34A266}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract currencies">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Extract currencies\DFT Extract currencies"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{E6F4AEE4-A734-4EC4-B5F5-4A7384288A25}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Extract currencies"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Extract currencies\DFT Extract currencies\Add extracted_at"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Add extracted_at"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                          name="extracted_at"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[GETDATE]()</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">GETDATE()</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV"
+                  componentClassID="Microsoft.FlatFileSource"
+                  contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Flat File Source"
+                  localeId="2070"
+                  name="Source currencies CSV"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether zero-length columns are treated as null."
+                      name="RetainNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                      name="FileNameColumnName"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[CSV Currencies]"
+                      connectionManagerRefId="Package.ConnectionManagers[CSV Currencies]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output]"
+                      name="Flat File Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].Columns[currency_code]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].ExternalColumns[currency_code]"
+                          length="10"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].Columns[currency_code]"
+                          name="currency_code"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].Columns[currency_name]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].ExternalColumns[currency_name]"
+                          length="50"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].Columns[currency_name]"
+                          name="currency_name"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].Columns[currency_symbol]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].ExternalColumns[currency_symbol]"
+                          length="10"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].Columns[currency_symbol]"
+                          name="currency_symbol"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].ExternalColumns[currency_code]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="currency_code" />
+                        <externalMetadataColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].ExternalColumns[currency_name]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="currency_name" />
+                        <externalMetadataColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].ExternalColumns[currency_symbol]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="currency_symbol" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Error Output]"
+                      isErrorOut="true"
+                      name="Flat File Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          codePage="1252"
+                          dataType="text"
+                          description="Flat File Source Error Output Column"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          name="Flat File Source Error Output Column" />
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Staging stg_currencies"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[stg_currencies]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Connections[OleDbConnection]"
+                      connectionManagerID="{38EA2ABD-3EB9-411C-A647-8744EB04680D}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Staging Area]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].Columns[currency_code]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="currency_code"
+                          externalMetadataColumnId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].ExternalColumns[currency_code]"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].Columns[currency_code]" />
+                        <inputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].Columns[currency_name]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="currency_name"
+                          externalMetadataColumnId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].ExternalColumns[currency_name]"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].Columns[currency_name]" />
+                        <inputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].Columns[currency_symbol]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="currency_symbol"
+                          externalMetadataColumnId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].ExternalColumns[currency_symbol]"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output].Columns[currency_symbol]" />
+                        <inputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].Columns[extracted_at]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="extracted_at"
+                          externalMetadataColumnId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].ExternalColumns[currency_code]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="currency_code" />
+                        <externalMetadataColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].ExternalColumns[currency_name]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="currency_name" />
+                        <externalMetadataColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].ExternalColumns[currency_symbol]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="currency_symbol" />
+                        <externalMetadataColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                          dataType="dbTimeStamp"
+                          name="extracted_at" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Extract currencies\DFT Extract currencies.Paths[Derived Column Output]"
+                  endId="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Extract currencies\DFT Extract currencies.Paths[Flat File Source Output]"
+                  endId="Package\Extract currencies\DFT Extract currencies\Add extracted_at.Inputs[Derived Column Input]"
+                  name="Flat File Source Output"
+                  startId="Package\Extract currencies\DFT Extract currencies\Source currencies CSV.Outputs[Flat File Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Extract currencies\Truncate stg_currencies"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{CC717AA1-1EBE-4082-ADE4-99F52AF3D00D}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate stg_currencies"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="5">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{38EA2ABD-3EB9-411C-A647-8744EB04680D}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.stg_currencies;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Extract currencies.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{7F7EFE36-2E9A-4F23-9FBE-32523361DAB3}"
+          DTS:From="Package\Extract currencies\Truncate stg_currencies"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Extract currencies\DFT Extract currencies" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Extract employees"
       DTS:CreationName="STOCK:SEQUENCE"
@@ -1189,7 +1746,7 @@ where [refTable].[number] = ?</property>
           DTS:LocaleID="-1"
           DTS:ObjectName="Get Last Timestamp employees"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="0">
+          DTS:ThreadHint="1">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -1211,7 +1768,7 @@ where [refTable].[number] = ?</property>
           DTS:LocaleID="-1"
           DTS:ObjectName="Update Control employees"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="0">
+          DTS:ThreadHint="1">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -1238,6 +1795,643 @@ where [refTable].[number] = ?</property>
           DTS:ObjectName="Constraint 1"
           DTS:To="Package\Extract employees\Update Control employees" />
       </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extract exchange rates"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{C3DBF70F-397E-4A4A-AFE0-A572AF57D765}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract exchange rates">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Extract exchange rates\DFT Extract exchange rates"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{1616C732-AB49-4F54-B738-225777004B55}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Extract exchange rates"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Add extracted_at"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]"
+                          name="extracted_at"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[GETDATE]()</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">GETDATE()</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Insert stg_exchange_rates"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[stg_exchange_rates]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Connections[OleDbConnection]"
+                      connectionManagerID="{38EA2ABD-3EB9-411C-A647-8744EB04680D}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Staging Area]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].Columns[rate_date]"
+                          cachedDataType="dbDate"
+                          cachedName="rate_date"
+                          externalMetadataColumnId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[rate_date]"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[rate_date]" />
+                        <inputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].Columns[source_currency_code]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="source_currency_code"
+                          externalMetadataColumnId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[source_currency_code]"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[source_currency_code]" />
+                        <inputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].Columns[destination_currency_code]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="destination_currency_code"
+                          externalMetadataColumnId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[destination_currency_code]"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[destination_currency_code]" />
+                        <inputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].Columns[exchange_rate]"
+                          cachedDataType="numeric"
+                          cachedName="exchange_rate"
+                          cachedPrecision="12"
+                          cachedScale="6"
+                          externalMetadataColumnId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[exchange_rate]"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[exchange_rate]" />
+                        <inputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].Columns[extracted_at]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="extracted_at"
+                          externalMetadataColumnId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Output].Columns[extracted_at]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[rate_date]"
+                          dataType="dbDate"
+                          name="rate_date" />
+                        <externalMetadataColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[source_currency_code]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="source_currency_code" />
+                        <externalMetadataColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[destination_currency_code]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="destination_currency_code" />
+                        <externalMetadataColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[exchange_rate]"
+                          dataType="numeric"
+                          name="exchange_rate"
+                          precision="12"
+                          scale="6" />
+                        <externalMetadataColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input].ExternalColumns[extracted_at]"
+                          dataType="dbTimeStamp"
+                          name="extracted_at" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates"
+                  componentClassID="Microsoft.Lookup"
+                  contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+                  description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+                  name="Lookup stg_exchange_rates"
+                  usesDispositions="true"
+                  version="6">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the SQL statement that generates the lookup table."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [rate_date], [source_currency_code], [destination_currency_code]
+                FROM dbo.stg_exchange_rates</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                      expressionType="Notify"
+                      name="SqlCommandParam"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT [rate_date], [source_currency_code], [destination_currency_code]
+                FROM dbo.stg_exchange_rates) [refTable]
+where [refTable].[rate_date] = ? and [refTable].[source_currency_code] = ? and [refTable].[destination_currency_code] = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the type of connection used to access the reference dataset."
+                      name="ConnectionType"
+                      typeConverter="LookupConnectionType">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the cache type of the lookup table."
+                      name="CacheType"
+                      typeConverter="CacheType">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                      name="NoMatchBehavior"
+                      typeConverter="LookupNoMatchBehavior">1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                      name="NoMatchCachePercentage">0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                      name="MaxMemoryUsage">25</property>
+                    <property
+                      dataType="System.Int64"
+                      description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                      name="MaxMemoryUsage64">25</property>
+                    <property
+                      dataType="System.String"
+                      description="Indicates whether to reference metadata in an XML format."
+                      name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="rate_date" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="source_currency_code" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="destination_currency_code" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                      name="ParameterMap">#{Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[rate_date]};#{Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[source_currency_code]};#{Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[destination_currency_code]};</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                      name="TreatDuplicateKeysAsError">false</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Connections[OleDbConnection]"
+                      connectionManagerID="{38EA2ABD-3EB9-411C-A647-8744EB04680D}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Staging Area]"
+                      description="Connection manager used to access lookup data."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Inputs[Lookup Input]"
+                      name="Lookup Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Inputs[Lookup Input].Columns[rate_date]"
+                          cachedDataType="dbDate"
+                          cachedName="rate_date"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[rate_date]">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table that a column joins."
+                              name="JoinToReferenceColumn">rate_date</property>
+                            <property
+                              dataType="System.Null"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn" />
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Inputs[Lookup Input].Columns[source_currency_code]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="source_currency_code"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[source_currency_code]">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table that a column joins."
+                              name="JoinToReferenceColumn">source_currency_code</property>
+                            <property
+                              dataType="System.Null"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn" />
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Inputs[Lookup Input].Columns[destination_currency_code]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="destination_currency_code"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[destination_currency_code]">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table that a column joins."
+                              name="JoinToReferenceColumn">destination_currency_code</property>
+                            <property
+                              dataType="System.Null"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn" />
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Outputs[Lookup Match Output]"
+                      errorOrTruncationOperation="Lookup"
+                      exclusionGroup="1"
+                      name="Lookup Match Output"
+                      synchronousInputId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Inputs[Lookup Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Outputs[Lookup No Match Output]"
+                      description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                      exclusionGroup="1"
+                      name="Lookup No Match Output"
+                      synchronousInputId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Inputs[Lookup Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Outputs[Lookup Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Lookup Error Output"
+                      synchronousInputId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Inputs[Lookup Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV"
+                  componentClassID="Microsoft.FlatFileSource"
+                  contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Flat File Source"
+                  localeId="1033"
+                  name="Source exchange_rates CSV"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether zero-length columns are treated as null."
+                      name="RetainNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                      name="FileNameColumnName"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[CSV Exchange Rates]"
+                      connectionManagerRefId="Package.ConnectionManagers[CSV Exchange Rates]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output]"
+                      name="Flat File Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[rate_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].ExternalColumns[rate_date]"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[rate_date]"
+                          name="rate_date"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[source_currency_code]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].ExternalColumns[source_currency_code]"
+                          length="10"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[source_currency_code]"
+                          name="source_currency_code"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[destination_currency_code]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].ExternalColumns[destination_currency_code]"
+                          length="10"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[destination_currency_code]"
+                          name="destination_currency_code"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[exchange_rate]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].ExternalColumns[exchange_rate]"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].Columns[exchange_rate]"
+                          name="exchange_rate"
+                          precision="12"
+                          scale="6"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].ExternalColumns[rate_date]"
+                          dataType="dbDate"
+                          name="rate_date" />
+                        <externalMetadataColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].ExternalColumns[source_currency_code]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="source_currency_code" />
+                        <externalMetadataColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].ExternalColumns[destination_currency_code]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="destination_currency_code" />
+                        <externalMetadataColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output].ExternalColumns[exchange_rate]"
+                          dataType="numeric"
+                          name="exchange_rate"
+                          precision="12"
+                          scale="6" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Error Output]"
+                      isErrorOut="true"
+                      name="Flat File Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          codePage="1252"
+                          dataType="text"
+                          description="Flat File Source Error Output Column"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          name="Flat File Source Error Output Column" />
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Extract exchange rates\DFT Extract exchange rates.Paths[Derived Column Output]"
+                  endId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Inputs[Lookup Input]"
+                  name="Derived Column Output"
+                  startId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Extract exchange rates\DFT Extract exchange rates.Paths[Flat File Source Output]"
+                  endId="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at.Inputs[Derived Column Input]"
+                  name="Flat File Source Output"
+                  startId="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV.Outputs[Flat File Source Output]" />
+                <path
+                  refId="Package\Extract exchange rates\DFT Extract exchange rates.Paths[Lookup No Match Output]"
+                  endId="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates.Inputs[OLE DB Destination Input]"
+                  name="Lookup No Match Output"
+                  startId="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates.Outputs[Lookup No Match Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Extract families"
@@ -2137,7 +3331,7 @@ where [refTable].[reference] = ?</property>
           DTS:LocaleID="-1"
           DTS:ObjectName="Get Last Timestamp families"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="1">
+          DTS:ThreadHint="2">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -2159,7 +3353,7 @@ where [refTable].[reference] = ?</property>
           DTS:LocaleID="-1"
           DTS:ObjectName="Update Control families"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="1">
+          DTS:ThreadHint="2">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -3539,7 +4733,7 @@ where [refTable].[reference] = ?</property>
           DTS:LocaleID="-1"
           DTS:ObjectName="Get Last Timestamp products"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="4">
+          DTS:ThreadHint="3">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -3561,7 +4755,7 @@ where [refTable].[reference] = ?</property>
           DTS:LocaleID="-1"
           DTS:ObjectName="Update Control products"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="4">
+          DTS:ThreadHint="3">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -4235,7 +5429,7 @@ FROM dbo.categories</property>
           DTS:LocaleID="-1"
           DTS:ObjectName="Truncate Reference Tables"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="2">
+          DTS:ThreadHint="0">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -5862,7 +7056,7 @@ where [refTable].[number] = ?</property>
           DTS:LocaleID="-1"
           DTS:ObjectName="Get Last Timestamp suppliers"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="3">
+          DTS:ThreadHint="4">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -5884,7 +7078,7 @@ where [refTable].[number] = ?</property>
           DTS:LocaleID="-1"
           DTS:ObjectName="Update Control suppliers"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="3">
+          DTS:ThreadHint="4">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -5924,7 +7118,7 @@ where [refTable].[number] = ?</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="187,42"
           Id="Package\Extract employees\DFT Extract employees"
@@ -6075,6 +7269,81 @@ where [refTable].[number] = ?</property>
           Size="309,324"
           Id="Package\Extract families"
           TopLeft="437,10" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Extract products\DFT Extract products"
+          TopLeft="39,82" />
+        <NodeLayout
+          Size="217,42"
+          Id="Package\Extract products\Get Last Timestamp products"
+          TopLeft="18,10" />
+        <NodeLayout
+          Size="194,42"
+          Id="Package\Extract products\Update Control products"
+          TopLeft="42.5,170" />
+        <EdgeLayout
+          Id="Package\Extract products.PrecedenceConstraints[Constraint]"
+          TopLeft="127.25,52">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30"
+              Start="0,0"
+              End="0,22.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract products.PrecedenceConstraints[Constraint 1]"
+          TopLeft="128,124">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="11.5,46"
+              Start="0,0"
+              End="11.5,38.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19"
+                    Point2="0,23"
+                    Point3="4,23" />
+                  <mssgle:LineSegment
+                    End="7.5,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="7.5,23"
+                    Point2="11.5,23"
+                    Point3="11.5,27" />
+                  <mssgle:LineSegment
+                    End="11.5,38.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="309,281"
+          Size="309,324"
+          Id="Package\Extract products"
+          TopLeft="1484.44444444444,6.66666666666666" />
         <NodeLayout
           Size="163,42"
           Id="Package\Extract Reference Tables\Extract categories"
@@ -6238,65 +7507,39 @@ where [refTable].[number] = ?</property>
           Id="Package\Extract suppliers"
           TopLeft="1133,10" />
         <NodeLayout
-          Size="178,42"
-          Id="Package\Extract products\DFT Extract products"
-          TopLeft="39,82" />
+          Size="192,42"
+          Id="Package\Extract currencies\Truncate stg_currencies"
+          TopLeft="27,11" />
         <NodeLayout
-          Size="217,42"
-          Id="Package\Extract products\Get Last Timestamp products"
-          TopLeft="18,10" />
-        <NodeLayout
-          Size="194,42"
-          Id="Package\Extract products\Update Control products"
-          TopLeft="42.5,170" />
+          Size="185,42"
+          Id="Package\Extract currencies\DFT Extract currencies"
+          TopLeft="43,86" />
         <EdgeLayout
-          Id="Package\Extract products.PrecedenceConstraints[Constraint]"
-          TopLeft="127.25,52">
+          Id="Package\Extract currencies.PrecedenceConstraints[Constraint]"
+          TopLeft="123,53">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,30"
+              EndConnector="12.5,33"
               Start="0,0"
-              End="0,22.5">
+              End="12.5,25.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Extract products.PrecedenceConstraints[Constraint 1]"
-          TopLeft="128,124">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="11.5,46"
-              Start="0,0"
-              End="11.5,38.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,19" />
+                    End="0,12.5" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,19"
-                    Point2="0,23"
-                    Point3="4,23" />
+                    Point1="0,12.5"
+                    Point2="0,16.5"
+                    Point3="4,16.5" />
                   <mssgle:LineSegment
-                    End="7.5,23" />
+                    End="8.5,16.5" />
                   <mssgle:CubicBezierSegment
-                    Point1="7.5,23"
-                    Point2="11.5,23"
-                    Point3="11.5,27" />
+                    Point1="8.5,16.5"
+                    Point2="12.5,16.5"
+                    Point3="12.5,20.5" />
                   <mssgle:LineSegment
-                    End="11.5,38.5" />
+                    End="12.5,25.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6308,10 +7551,21 @@ where [refTable].[number] = ?</property>
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="309,281"
-          Size="309,324"
-          Id="Package\Extract products"
-          TopLeft="1484.44444444444,6.66666666666666" />
+          PanelSize="258,181"
+          Size="258,224"
+          Id="Package\Extract currencies"
+          TopLeft="169,440" />
+        <NodeLayout
+          Size="209,42"
+          Id="Package\Extract exchange rates\DFT Extract exchange rates"
+          TopLeft="30,11" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="269,103"
+          Size="269,146"
+          Id="Package\Extract exchange rates"
+          TopLeft="542,446" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -6642,6 +7896,168 @@ where [refTable].[number] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
+    design-time-name="Package\Extract products\DFT Extract products">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Extract products\DFT Extract products\Update stg_products"
+          TopLeft="318,275" />
+        <NodeLayout
+          Size="155,42"
+          Id="Package\Extract products\DFT Extract products\Source products"
+          TopLeft="210,70" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Extract products\DFT Extract products\Insert stg_products"
+          TopLeft="88,281" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Extract products\DFT Extract products\Lookup stg_products"
+          TopLeft="194,175" />
+        <EdgeLayout
+          Id="Package\Extract products\DFT Extract products.Paths[OLE DB Source Output]"
+          TopLeft="285,112">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,63"
+              Start="0,0"
+              End="0,55.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,55.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract products\DFT Extract products.Paths[Lookup No Match Output]"
+          TopLeft="254.333333333333,217">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-80.8333333333333,64"
+              Start="0,0"
+              End="-80.8333333333333,56.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.9440089585666" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.9440089585666"
+                    Point2="0,25.9440089585666"
+                    Point3="-4,25.9440089585666" />
+                  <mssgle:LineSegment
+                    End="-76.8333333333333,25.9440089585666" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-76.8333333333333,25.9440089585666"
+                    Point2="-80.8333333333333,25.9440089585666"
+                    Point3="-80.8333333333333,29.9440089585666" />
+                  <mssgle:LineSegment
+                    End="-80.8333333333333,56.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-96.2230533854166,30.9440089585666,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract products\DFT Extract products.Paths[Lookup Match Output]"
+          TopLeft="310.666666666667,217">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="95.8333333333334,58"
+              Start="0,0"
+              End="95.8333333333334,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.511758118701" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.511758118701"
+                    Point2="0,23.511758118701"
+                    Point3="4,23.511758118701" />
+                  <mssgle:LineSegment
+                    End="91.8333333333334,23.511758118701" />
+                  <mssgle:CubicBezierSegment
+                    Point1="91.8333333333334,23.511758118701"
+                    Point2="95.8333333333334,23.511758118701"
+                    Point3="95.8333333333334,27.511758118701" />
+                  <mssgle:LineSegment
+                    End="95.8333333333334,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-0.274720052083318,28.511758118701,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract products\DFT Extract products\Source products">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract products\DFT Extract products\Lookup stg_products">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract products\DFT Extract products\Insert stg_products">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
     design-time-name="Package\Extract Reference Tables\Extract categories">
     <LayoutInfo>
       <GraphLayout
@@ -6902,6 +8318,29 @@ where [refTable].[number] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
+    design-time-name="Package\Extract suppliers\DFT Extract suppliers\Lookup stg_suppliers">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\Extract suppliers\DFT Extract suppliers\Insert stg_suppliers">
     <Properties>
       <Property>
@@ -6914,64 +8353,33 @@ where [refTable].[number] = ?</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract suppliers\DFT Extract suppliers\Lookup stg_suppliers">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <TaskHost
-    design-time-name="Package\Extract products\DFT Extract products">
+    design-time-name="Package\Extract currencies\DFT Extract currencies">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="177,42"
-          Id="Package\Extract products\DFT Extract products\Update stg_products"
-          TopLeft="318,275" />
+          Size="184,42"
+          Id="Package\Extract currencies\DFT Extract currencies\Source currencies CSV"
+          TopLeft="160,81" />
         <NodeLayout
-          Size="155,42"
-          Id="Package\Extract products\DFT Extract products\Source products"
-          TopLeft="210,70" />
-        <NodeLayout
-          Size="171,42"
-          Id="Package\Extract products\DFT Extract products\Insert stg_products"
-          TopLeft="88,281" />
-        <NodeLayout
-          Size="177,42"
-          Id="Package\Extract products\DFT Extract products\Lookup stg_products"
-          TopLeft="194,175" />
+          Size="159,42"
+          Id="Package\Extract currencies\DFT Extract currencies\Add extracted_at"
+          TopLeft="171,178" />
         <EdgeLayout
-          Id="Package\Extract products\DFT Extract products.Paths[OLE DB Source Output]"
-          TopLeft="285,112">
+          Id="Package\Extract currencies\DFT Extract currencies.Paths[Flat File Source Output]"
+          TopLeft="251.25,123">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,63"
+              EndConnector="0,55"
               Start="0,0"
-              End="0,55.5">
+              End="0,47.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,55.5" />
+                    End="0,47.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6980,91 +8388,37 @@ where [refTable].[number] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="186,42"
+          Id="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies"
+          TopLeft="153,266" />
         <EdgeLayout
-          Id="Package\Extract products\DFT Extract products.Paths[Lookup No Match Output]"
-          TopLeft="254.333333333333,217">
+          Id="Package\Extract currencies\DFT Extract currencies.Paths[Derived Column Output]"
+          TopLeft="248.25,220">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-80.8333333333333,64"
+              EndConnector="0,46"
               Start="0,0"
-              End="-80.8333333333333,56.5">
+              End="0,38.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,21.9440089585666" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,21.9440089585666"
-                    Point2="0,25.9440089585666"
-                    Point3="-4,25.9440089585666" />
-                  <mssgle:LineSegment
-                    End="-76.8333333333333,25.9440089585666" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-76.8333333333333,25.9440089585666"
-                    Point2="-80.8333333333333,25.9440089585666"
-                    Point3="-80.8333333333333,29.9440089585666" />
-                  <mssgle:LineSegment
-                    End="-80.8333333333333,56.5" />
+                    End="0,38.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-96.2230533854166,30.9440089585666,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Extract products\DFT Extract products.Paths[Lookup Match Output]"
-          TopLeft="310.666666666667,217">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="95.8333333333334,58"
-              Start="0,0"
-              End="95.8333333333334,50.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,19.511758118701" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,19.511758118701"
-                    Point2="0,23.511758118701"
-                    Point3="4,23.511758118701" />
-                  <mssgle:LineSegment
-                    End="91.8333333333334,23.511758118701" />
-                  <mssgle:CubicBezierSegment
-                    Point1="91.8333333333334,23.511758118701"
-                    Point2="95.8333333333334,23.511758118701"
-                    Point3="95.8333333333334,27.511758118701" />
-                  <mssgle:LineSegment
-                    End="95.8333333333334,50.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-0.274720052083318,28.511758118701,96.3827734375,11.609375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract products\DFT Extract products\Source products">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract products\DFT Extract products\Insert stg_products">
+    design-time-name="Package\Extract currencies\DFT Extract currencies\Staging stg_currencies">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7076,8 +8430,112 @@ where [refTable].[number] = ?</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract exchange rates\DFT Extract exchange rates">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="210,42"
+          Id="Package\Extract exchange rates\DFT Extract exchange rates\Source exchange_rates CSV"
+          TopLeft="183,138" />
+        <NodeLayout
+          Size="159,42"
+          Id="Package\Extract exchange rates\DFT Extract exchange rates\Add extracted_at"
+          TopLeft="203,241" />
+        <EdgeLayout
+          Id="Package\Extract exchange rates\DFT Extract exchange rates.Paths[Flat File Source Output]"
+          TopLeft="285.25,180">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,61"
+              Start="0,0"
+              End="0,53.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="210,42"
+          Id="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates"
+          TopLeft="155,339" />
+        <EdgeLayout
+          Id="Package\Extract exchange rates\DFT Extract exchange rates.Paths[Derived Column Output]"
+          TopLeft="282.5,283">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-22.5,56"
+              Start="0,0"
+              End="-22.5,48.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24"
+                    Point2="0,28"
+                    Point3="-4,28" />
+                  <mssgle:LineSegment
+                    End="-18.5,28" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.5,28"
+                    Point2="-22.5,28"
+                    Point3="-22.5,32" />
+                  <mssgle:LineSegment
+                    End="-22.5,48.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="204,42"
+          Id="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates"
+          TopLeft="157,435" />
+        <EdgeLayout
+          Id="Package\Extract exchange rates\DFT Extract exchange rates.Paths[Lookup No Match Output]"
+          TopLeft="259.5,381">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54"
+              Start="0,0"
+              End="0,46.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,17.4453125,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract products\DFT Extract products\Lookup stg_products">
+    design-time-name="Package\Extract exchange rates\DFT Extract exchange rates\Lookup stg_exchange_rates">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -7096,6 +8554,19 @@ where [refTable].[number] = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract exchange rates\DFT Extract exchange rates\Insert stg_exchange_rates">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
