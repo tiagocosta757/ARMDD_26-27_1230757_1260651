@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/3/2026 6:47:42 PM"
@@ -8,12 +8,1414 @@
   DTS:DTSID="{7E306AE3-8693-4933-BDCF-02BD9F4C667F}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
-  DTS:LocaleID="2070"
+  DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionGUID="{AFA54908-EBD7-4738-B7F8-1791CC84AEB9}">
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{ECD1F39E-FAE5-4F58-80CD-0085D8FB019D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Load Fact_Exchange_Rate"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{83FAFB24-1B16-4D3C-833C-7D02A93294A4}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Load Fact_Exchange_Rate"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Insert Fact_Exchange_Rate"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Fact_Exchange_Rate]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Connections[OleDbConnection]"
+                  connectionManagerID="{50823A1C-9A8E-4DDD-9359-BF59D2535E29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Data Mart]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].Columns[date_key]"
+                      cachedDataType="i4"
+                      cachedName="date_key"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[date_key]"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[date_key]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].Columns[source_destination_rate]"
+                      cachedDataType="numeric"
+                      cachedName="source_destination_rate"
+                      cachedPrecision="12"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[source_destination_rate]"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[source_destination_rate]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].Columns[destination_source_rate]"
+                      cachedDataType="numeric"
+                      cachedName="destination_source_rate"
+                      cachedPrecision="12"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[destination_source_rate]"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[destination_source_rate]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].Columns[source_currency_key]"
+                      cachedDataType="i4"
+                      cachedName="source_currency_key"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[source_currency_key]"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Match Output].Columns[source_currency_key]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].Columns[destination_currency_key]"
+                      cachedDataType="i4"
+                      cachedName="destination_currency_key"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[destination_currency_key]"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Match Output].Columns[destination_currency_key]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[date_key]"
+                      dataType="i4"
+                      name="date_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[source_currency_key]"
+                      dataType="i4"
+                      name="source_currency_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[destination_currency_key]"
+                      dataType="i4"
+                      name="destination_currency_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[source_destination_rate]"
+                      dataType="numeric"
+                      name="source_destination_rate"
+                      precision="12"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input].ExternalColumns[destination_source_rate]"
+                      dataType="numeric"
+                      name="destination_source_rate"
+                      precision="12"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Destination Currency"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [currency_key], [currency_code] FROM dbo.Dim_Currency WHERE [currency_key] &lt;&gt; 0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT [currency_key], [currency_code] FROM dbo.Dim_Currency WHERE [currency_key] &lt;&gt; 0) [refTable]
+where [refTable].[currency_code] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="currency_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="currency_code" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[destination_currency_code]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Connections[OleDbConnection]"
+                  connectionManagerID="{50823A1C-9A8E-4DDD-9359-BF59D2535E29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Data Mart]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Inputs[Lookup Input].Columns[destination_currency_code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="destination_currency_code"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[destination_currency_code]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">currency_code</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Match Output].Columns[destination_currency_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Match Output].Columns[destination_currency_key]"
+                      name="destination_currency_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">currency_key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Dim_Date"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [date_key] FROM dbo.Dim_Date WHERE [date_key] &lt;&gt; 0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT [date_key] FROM dbo.Dim_Date WHERE [date_key] &lt;&gt; 0) [refTable]
+where [refTable].[date_key] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="date_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[date_key]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Connections[OleDbConnection]"
+                  connectionManagerID="{50823A1C-9A8E-4DDD-9359-BF59D2535E29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Data Mart]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Inputs[Lookup Input].Columns[date_key]"
+                      cachedDataType="i4"
+                      cachedName="date_key"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[date_key]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">date_key</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Fact_Exchange_Rate"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [date_key], [source_currency_key], [destination_currency_key]
+    FROM dbo.Fact_Exchange_Rate</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT [date_key], [source_currency_key], [destination_currency_key]
+    FROM dbo.Fact_Exchange_Rate) [refTable]
+where [refTable].[date_key] = ? and [refTable].[source_currency_key] = ? and [refTable].[destination_currency_key] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="date_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="source_currency_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="destination_currency_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[date_key]};#{Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Match Output].Columns[source_currency_key]};#{Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Match Output].Columns[destination_currency_key]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Connections[OleDbConnection]"
+                  connectionManagerID="{50823A1C-9A8E-4DDD-9359-BF59D2535E29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Data Mart]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Inputs[Lookup Input].Columns[date_key]"
+                      cachedDataType="i4"
+                      cachedName="date_key"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[date_key]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">date_key</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Inputs[Lookup Input].Columns[source_currency_key]"
+                      cachedDataType="i4"
+                      cachedName="source_currency_key"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Match Output].Columns[source_currency_key]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">source_currency_key</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Inputs[Lookup Input].Columns[destination_currency_key]"
+                      cachedDataType="i4"
+                      cachedName="destination_currency_key"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Match Output].Columns[destination_currency_key]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">destination_currency_key</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Source Currency"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [currency_key], [currency_code] FROM dbo.Dim_Currency WHERE [currency_key] &lt;&gt; 0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT [currency_key], [currency_code] FROM dbo.Dim_Currency WHERE [currency_key] &lt;&gt; 0) [refTable]
+where [refTable].[currency_code] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="currency_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="currency_code" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[source_currency_code]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Connections[OleDbConnection]"
+                  connectionManagerID="{50823A1C-9A8E-4DDD-9359-BF59D2535E29}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Data Mart]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Inputs[Lookup Input].Columns[source_currency_code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="source_currency_code"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[source_currency_code]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">currency_code</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Match Output].Columns[source_currency_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Match Output].Columns[source_currency_key]"
+                      name="source_currency_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">currency_key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source stg_exchange_rates"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CAST(YEAR(r.rate_date) * 10000 + MONTH(r.rate_date) * 100 + DAY(r.rate_date) AS INT) AS date_key,
+           CAST(UPPER(LTRIM(RTRIM(r.source_currency_code))) AS VARCHAR(10))                     AS source_currency_code,
+           CAST(UPPER(LTRIM(RTRIM(r.destination_currency_code))) AS VARCHAR(10))                AS destination_currency_code,
+           CAST(r.exchange_rate AS DECIMAL(12,6))                                               AS source_destination_rate,
+           CAST(inv.exchange_rate AS DECIMAL(12,6))                                             AS destination_source_rate
+    FROM dbo.stg_exchange_rates AS r
+    INNER JOIN dbo.stg_exchange_rates AS inv
+            ON inv.rate_date = r.rate_date
+           AND UPPER(LTRIM(RTRIM(inv.source_currency_code)))      = UPPER(LTRIM(RTRIM(r.destination_currency_code)))
+           AND UPPER(LTRIM(RTRIM(inv.destination_currency_code))) = UPPER(LTRIM(RTRIM(r.source_currency_code)))
+    INNER JOIN dbo.stg_clean_currencies AS cs
+            ON cs.currency_code = UPPER(LTRIM(RTRIM(r.source_currency_code)))
+    INNER JOIN dbo.stg_clean_currencies AS cd
+            ON cd.currency_code = UPPER(LTRIM(RTRIM(r.destination_currency_code)))
+    WHERE r.exchange_rate IS NOT NULL AND r.exchange_rate &gt; 0
+      AND inv.exchange_rate IS NOT NULL AND inv.exchange_rate &gt; 0</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Connections[OleDbConnection]"
+                  connectionManagerID="{38EA2ABD-3EB9-411C-A647-8744EB04680D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Staging Area]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[date_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[date_key]"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[date_key]"
+                      name="date_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[source_currency_code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[source_currency_code]"
+                      length="10"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[source_currency_code]"
+                      name="source_currency_code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[destination_currency_code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[destination_currency_code]"
+                      length="10"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[destination_currency_code]"
+                      name="destination_currency_code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[source_destination_rate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[source_destination_rate]"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[source_destination_rate]"
+                      name="source_destination_rate"
+                      precision="12"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[destination_source_rate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[destination_source_rate]"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].Columns[destination_source_rate]"
+                      name="destination_source_rate"
+                      precision="12"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[date_key]"
+                      dataType="i4"
+                      name="date_key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[source_currency_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="source_currency_code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[destination_currency_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="destination_currency_code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[source_destination_rate]"
+                      dataType="numeric"
+                      name="source_destination_rate"
+                      precision="12"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output].ExternalColumns[destination_source_rate]"
+                      dataType="numeric"
+                      name="destination_source_rate"
+                      precision="12"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[date_key]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[date_key]"
+                      name="date_key" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[source_currency_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[source_currency_code]"
+                      name="source_currency_code" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[destination_currency_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[destination_currency_code]"
+                      name="destination_currency_code" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[source_destination_rate]"
+                      dataType="numeric"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[source_destination_rate]"
+                      name="source_destination_rate"
+                      precision="12"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[destination_source_rate]"
+                      dataType="numeric"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[destination_source_rate]"
+                      name="destination_source_rate"
+                      precision="12"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Load Fact_Exchange_Rate.Paths[Lookup Match Output]"
+              endId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Fact_Exchange_Rate.Paths[Lookup Match Output1]"
+              endId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Fact_Exchange_Rate.Paths[Lookup Match Output2]"
+              endId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Fact_Exchange_Rate.Paths[Lookup No Match Output]"
+              endId="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT Load Fact_Exchange_Rate.Paths[OLE DB Source Output]"
+              endId="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="225,42"
+          Id="Package\DFT Load Fact_Exchange_Rate"
+          TopLeft="209,99" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT Load Fact_Exchange_Rate">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="208,42"
+          Id="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates"
+          TopLeft="56,25" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date"
+          TopLeft="110,107" />
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Exchange_Rate.Paths[OLE DB Source Output]"
+          TopLeft="160,67">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="31.5,40"
+              Start="0,0"
+              End="31.5,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16"
+                    Point2="0,20"
+                    Point3="4,20" />
+                  <mssgle:LineSegment
+                    End="27.5,20" />
+                  <mssgle:CubicBezierSegment
+                    Point1="27.5,20"
+                    Point2="31.5,20"
+                    Point3="31.5,24" />
+                  <mssgle:LineSegment
+                    End="31.5,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="194,42"
+          Id="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency"
+          TopLeft="206,204" />
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Exchange_Rate.Paths[Lookup Match Output]"
+          TopLeft="191.5,149">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="111.5,55"
+              Start="0,0"
+              End="111.5,47.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5"
+                    Point2="0,27.5"
+                    Point3="4,27.5" />
+                  <mssgle:LineSegment
+                    End="107.5,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="107.5,27.5"
+                    Point2="111.5,27.5"
+                    Point3="111.5,31.5" />
+                  <mssgle:LineSegment
+                    End="111.5,47.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="7.55861328125,32.5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="214,42"
+          Id="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency"
+          TopLeft="345,318" />
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Exchange_Rate.Paths[Lookup Match Output1]"
+          TopLeft="303,246">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="149,72"
+              Start="0,0"
+              End="149,64.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32"
+                    Point2="0,36"
+                    Point3="4,36" />
+                  <mssgle:LineSegment
+                    End="145,36" />
+                  <mssgle:CubicBezierSegment
+                    Point1="145,36"
+                    Point2="149,36"
+                    Point3="149,40" />
+                  <mssgle:LineSegment
+                    End="149,64.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="26.30861328125,41,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="214,42"
+          Id="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate"
+          TopLeft="438,427" />
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Exchange_Rate.Paths[Lookup Match Output2]"
+          TopLeft="452,360">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="93,67"
+              Start="0,0"
+              End="93,59.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.5"
+                    Point2="0,33.5"
+                    Point3="4,33.5" />
+                  <mssgle:LineSegment
+                    End="89,33.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="89,33.5"
+                    Point2="93,33.5"
+                    Point3="93,37.5" />
+                  <mssgle:LineSegment
+                    End="93,59.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-1.69138671875,38.5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="208,42"
+          Id="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate"
+          TopLeft="598,527" />
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Exchange_Rate.Paths[Lookup No Match Output]"
+          TopLeft="545,469">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="157,58"
+              Start="0,0"
+              End="157,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="4,29" />
+                  <mssgle:LineSegment
+                    End="153,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="153,29"
+                    Point2="157,29"
+                    Point3="157,33" />
+                  <mssgle:LineSegment
+                    End="157,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="22.69361328125,34,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load Fact_Exchange_Rate\Source stg_exchange_rates">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load Fact_Exchange_Rate\Lookup Dim_Date">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load Fact_Exchange_Rate\Lookup Source Currency">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load Fact_Exchange_Rate\Lookup Destination Currency">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load Fact_Exchange_Rate\Lookup Fact_Exchange_Rate">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load Fact_Exchange_Rate\Insert Fact_Exchange_Rate">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
